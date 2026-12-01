@@ -3,32 +3,32 @@
    ========================================================================== */
 
 :root {
-  /* Fargepalett — Dyp gran/skifer, varm kalkstein, eik/kobber */
-  --bg-paper: #F7F4EE;
-  --bg-paper-alt: #EFEAE0;
+  /* Fargepalett (Revisjon 1) — Nordisk fjord-marine, lys arkitekt-hvit, teglrød og varm messing */
+  --bg-paper: #F8FAFC;
+  --bg-paper-alt: #EEF2F6;
   --bg-surface: #FFFFFF;
-  --bg-forest: #131D18;
-  --bg-forest-elevated: #1C2A23;
+  --bg-forest: #0F1E33;
+  --bg-forest-elevated: #182C47;
 
-  --ink: #131D18;
-  --ink-muted: #46524B;
-  --ink-on-dark: #F7F4EE;
-  --ink-on-dark-muted: #C6D0CA;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --ink-on-dark: #F8FAFC;
+  --ink-on-dark-muted: #CBD5E1;
 
-  --accent: #9A561E;
-  --accent-hover: #7D4415;
-  --accent-dark: #D98B45;
-  --accent-dark-hover: #E5A060;
+  --accent: #B8292F;
+  --accent-hover: #961F24;
+  --accent-dark: #E3B363;
+  --accent-dark-hover: #EBC480;
 
-  --border-subtle: rgba(19, 29, 24, 0.12);
-  --border-strong: rgba(19, 29, 24, 0.24);
-  --border-dark: rgba(247, 244, 238, 0.16);
+  --border-subtle: rgba(15, 30, 51, 0.12);
+  --border-strong: rgba(15, 30, 51, 0.24);
+  --border-dark: rgba(248, 250, 252, 0.16);
 
-  --status-success-bg: #EAF3EC;
-  --status-success-border: #2C5E3B;
-  --status-success-ink: #163B22;
-  --status-error-bg: #FBECEC;
-  --status-error-ink: #8C1D18;
+  --status-success-bg: #ECFDF5;
+  --status-success-border: #15803D;
+  --status-success-ink: #14532D;
+  --status-error-bg: #FEF2F2;
+  --status-error-ink: #991B1B;
 
   /* Typografi */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -39,8 +39,8 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-soft: 0 12px 32px rgba(19, 29, 24, 0.06);
-  --shadow-card: 0 4px 20px rgba(19, 29, 24, 0.05);
+  --shadow-soft: 0 12px 32px rgba(15, 30, 51, 0.08);
+  --shadow-card: 0 4px 20px rgba(15, 30, 51, 0.06);
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -210,7 +210,7 @@ ul, ol {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(247, 244, 238, 0.94);
+  background-color: rgba(248, 250, 252, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -395,11 +395,11 @@ ul, ol {
 .btn--dark-outline {
   background-color: transparent;
   color: var(--ink-on-dark);
-  border-color: rgba(247, 244, 238, 0.36);
+  border-color: rgba(248, 250, 252, 0.36);
 }
 
 .btn--dark-outline:hover {
-  background-color: rgba(247, 244, 238, 0.08);
+  background-color: rgba(248, 250, 252, 0.08);
   border-color: var(--ink-on-dark);
 }
 
