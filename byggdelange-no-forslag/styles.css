@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   Byggmester De Lange og Sørensen AS — Skandinavisk designsystem
+   ========================================================================== */
+
+:root {
+  /* Fargepalett — Dyp gran/skifer, varm kalkstein, eik/kobber */
+  --bg-paper: #F7F4EE;
+  --bg-paper-alt: #EFEAE0;
+  --bg-surface: #FFFFFF;
+  --bg-forest: #131D18;
+  --bg-forest-elevated: #1C2A23;
+
+  --ink: #131D18;
+  --ink-muted: #46524B;
+  --ink-on-dark: #F7F4EE;
+  --ink-on-dark-muted: #C6D0CA;
+
+  --accent: #9A561E;
+  --accent-hover: #7D4415;
+  --accent-dark: #D98B45;
+  --accent-dark-hover: #E5A060;
+
+  --border-subtle: rgba(19, 29, 24, 0.12);
+  --border-strong: rgba(19, 29, 24, 0.24);
+  --border-dark: rgba(247, 244, 238, 0.16);
+
+  --status-success-bg: #EAF3EC;
+  --status-success-border: #2C5E3B;
+  --status-success-ink: #163B22;
+  --status-error-bg: #FBECEC;
+  --status-error-ink: #8C1D18;
+
+  /* Typografi */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Skala og layout */
+  --container-max: 1240px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 12px 32px rgba(19, 29, 24, 0.06);
+  --shadow-card: 0 4px 20px rgba(19, 29, 24, 0.05);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  color: inherit;
+}
+
+p {
+  margin-top: 0;
+}
+
+ul, ol {
+  margin-top: 0;
+}
+
+/* Tilgjengelighet: Skip-lenke og fokus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--bg-forest);
+  color: var(--ink-on-dark);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.section-dark :focus-visible,
+.site-footer :focus-visible,
+.demo-strip :focus-visible {
+  outline-color: var(--accent-dark);
+}
+
+/* Skjult tilgjengelighetstekst */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ==========================================================================
+   Toppstripe for forhåndsvisning (.demo-strip)
+   ========================================================================== */
+.demo-strip {
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid var(--border-dark);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.demo-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.demo-strip__text {
+  margin: 0;
+  color: var(--ink-on-dark-muted);
+}
+
+.demo-strip__text strong {
+  color: var(--ink-on-dark);
+  font-weight: 600;
+}
+
+.demo-strip__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-dark);
+  color: var(--bg-forest);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.demo-strip__cta:hover {
+  background-color: var(--accent-dark-hover);
+}
+
+/* ==========================================================================
+   Header & Navigasjon
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(247, 244, 238, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 76px;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--accent-dark);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.brand__sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.site-nav__link:hover {
+  background-color: var(--bg-paper-alt);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.nav-cta {
+  margin-left: 0.5rem;
+}
+
+/* Mobilmeny-knapp */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle__icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.menu-toggle__icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: currentColor;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Knapper og lenker
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn--secondary:hover {
+  background-color: var(--bg-paper-alt);
+  border-color: var(--ink);
+}
+
+.btn--dark-accent {
+  background-color: var(--accent-dark);
+  color: var(--bg-forest);
+  font-weight: 700;
+}
+
+.btn--dark-accent:hover {
+  background-color: var(--accent-dark-hover);
+}
+
+.btn--dark-outline {
+  background-color: transparent;
+  color: var(--ink-on-dark);
+  border-color: rgba(247, 244, 238, 0.36);
+}
+
+.btn--dark-outline:hover {
+  background-color: rgba(247, 244, 238, 0.08);
+  border-color: var(--ink-on-dark);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+
+.section-dark .text-link {
+  color: var(--accent-dark);
+}
+
+/* ==========================================================================
+   Typografiske hjelpeklasser & Seksjoner
+   ========================================================================== */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.section-dark .eyebrow {
+  color: var(--accent-dark);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 6vw, 5.75rem);
+}
+
+.section--compact {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.section--surface {
+  background-color: var(--bg-surface);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section--alt {
+  background-color: var(--bg-paper-alt);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section-dark {
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-header h2 {
+  font-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+  margin-bottom: 0.9rem;
+}
+
+.section-header p {
+  color: var(--ink-muted);
+  margin-bottom: 0;
+}
+
+.section-dark .section-header p {
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   Hero — Editorial split
+   ========================================================================== */
+.hero {
+  padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(3rem, 5.5vw, 5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.hero__title {
+  font-size: clamp(2.2rem, 1.55rem + 2.6vw, 3.65rem);
+  line-height: 1.08;
+  margin-bottom: 1.25rem;
+}
+
+.hero__lead {
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+  color: var(--ink-muted);
+  max-width: 54ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero__meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero__media {
+  margin: 0;
+}
+
+.hero__frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-forest);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero__frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.hero__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Side-intro for undersider (tjenester, om-oss, kontakt, personvern)
+   ========================================================================== */
+.page-hero {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.page-hero--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.page-hero__title {
+  font-size: clamp(2rem, 1.45rem + 2.2vw, 3.15rem);
+  margin-bottom: 1rem;
+}
+
+.page-hero__lead {
+  font-size: clamp(1.03rem, 0.97rem + 0.3vw, 1.18rem);
+  color: var(--ink-muted);
+  max-width: 58ch;
+  margin-bottom: 0;
+}
+
+.page-hero__media {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.page-hero__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Tillitsbånd / Verifiserte nøkkelfakta
+   ========================================================================== */
+.trust-strip {
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  border-block: 1px solid var(--border-dark);
+}
+
+.trust-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+
+.trust-item {
+  border-left: 2px solid var(--accent-dark);
+  padding-left: 1rem;
+}
+
+.trust-item__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-on-dark);
+  margin-bottom: 0.25rem;
+}
+
+.trust-item__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   Tjenestekort (Forside) og Detaljseksjoner (Tjenester)
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.service-card__media {
+  overflow: hidden;
+  background-color: var(--bg-forest);
+}
+
+.service-card__media img {
+  width: 100%;
+  aspect-ratio: 770 / 433;
+  object-fit: cover;
+}
+
+.service-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.service-card__num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.service-card__title {
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.service-card__text {
+  color: var(--ink-muted);
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+/* Tjeneste-detalj (tjenester.html) */
+.service-stack {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.service-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.service-feature--reverse .service-feature__media {
+  order: 2;
+}
+
+.service-feature__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.service-feature__media img {
+  width: 100%;
+  aspect-ratio: 770 / 433;
+  object-fit: cover;
+}
+
+.service-feature__content h2 {
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.2rem);
+  margin-bottom: 0.85rem;
+}
+
+.service-feature__content p {
+  color: var(--ink-muted);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.5rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--accent);
+}
+
+/* ==========================================================================
+   Splitt-seksjon: Om oss & Mesterhus Tønsberg
+   ========================================================================== */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.split-media {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-soft);
+}
+
+.section:not(.section-dark) .split-media {
+  border-color: var(--border-subtle);
+}
+
+.split-media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.pill-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.pill-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-forest-elevated);
+  border: 1px solid var(--border-dark);
+}
+
+.pill-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+  color: var(--ink-on-dark);
+}
+
+.pill-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Lys variant av kortliste */
+.section:not(.section-dark) .pill-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.section:not(.section-dark) .pill-card h3 {
+  color: var(--ink);
+}
+
+.section:not(.section-dark) .pill-card p {
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Prosess-steg (Fra befaring til overlevering)
+   ========================================================================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.step-card {
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.step-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.step-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Kontaktpersoner & Ledelse
+   ========================================================================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.person-card {
+  padding: 1.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.person-card__role {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.person-card__name {
+  font-size: 1.45rem;
+  margin-bottom: 1rem;
+}
+
+.person-card__details {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.person-card__details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.person-card__details a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Kontakt-seksjon & Befaringsskjema
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.contact-info-box {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-lg);
+}
+
+.contact-info-box h2,
+.contact-info-box h3 {
+  color: var(--ink-on-dark);
+}
+
+.contact-info-box p {
+  color: var(--ink-on-dark-muted);
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.info-list__item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.info-list__label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-dark);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.info-list__value,
+.info-list__link {
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.info-list__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.info-list__link:hover {
+  text-decoration: underline;
+  color: var(--accent-dark);
+}
+
+/* Skjemakort */
+.form-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-control {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-control:hover {
+  border-color: var(--ink);
+}
+
+.form-control:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--accent);
+}
+
+textarea.form-control {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.form-consent input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.15rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form-consent a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Honeypot — helt utenfor synlig flyt */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.form-feedback {
+  grid-column: 1 / -1;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  display: none;
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+.form-feedback--success {
+  background-color: var(--status-success-bg);
+  border: 1px solid var(--status-success-border);
+  color: var(--status-success-ink);
+}
+
+.form-feedback--error {
+  background-color: var(--status-error-bg);
+  border: 1px solid var(--status-error-ink);
+  color: var(--status-error-ink);
+}
+
+/* ==========================================================================
+   Personvernerklæring / Artikkel
+   ========================================================================== */
+.prose {
+  max-width: 72ch;
+}
+
+.prose h2 {
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose p,
+.prose li {
+  color: var(--ink-muted);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-col h2,
+.footer-col h3 {
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-dark);
+  margin-bottom: 1rem;
+}
+
+.footer-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  margin-bottom: 0.75rem;
+}
+
+.footer-col p {
+  color: var(--ink-on-dark-muted);
+  font-size: 0.94rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-on-dark-muted);
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+
+.footer-links a:hover {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* ==========================================================================
+   Responsiv tilpasning (Pad 820/1180 & Mobil 390)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .trust-strip__grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hero__grid,
+  .page-hero--split,
+  .split-grid,
+  .service-feature,
+  .contact-grid,
+  .team-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-feature--reverse .service-feature__media {
+    order: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+    background-color: var(--bg-paper);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-nav__link {
+    width: 100%;
+    padding-inline: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-cta {
+    margin-left: 0;
+    margin-top: 0.85rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-grid,
+  .trust-strip__grid,
+  .steps-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-strip__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .demo-strip__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
