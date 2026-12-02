@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Byggmester De Lange og Sørensen AS">
-  <rect width="64" height="64" rx="12" fill="#0F1E33"/>
-  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#E3B363" stroke-width="1.75"/>
-  <path d="M17 19h8.5c7.2 0 12 4.6 12 13s-4.8 13-12 13H17V19Zm5 4.5v17h3.4c4.5 0 7-3.1 7-8.5s-2.5-8.5-7-8.5H22Z" fill="#F8FAFC"/>
-  <path d="M40.5 19h5v21.3H53V45H40.5V19Z" fill="#E3B363"/>
+  <rect width="64" height="64" rx="12" fill="#123229"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#E8A849" stroke-width="1.75"/>
+  <path d="M17 19h8.5c7.2 0 12 4.6 12 13s-4.8 13-12 13H17V19Zm5 4.5v17h3.4c4.5 0 7-3.1 7-8.5s-2.5-8.5-7-8.5H22Z" fill="#FAF6EE"/>
+  <path d="M40.5 19h5v21.3H53V45H40.5V19Z" fill="#E8A849"/>
 </svg>

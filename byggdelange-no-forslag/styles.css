@@ -3,26 +3,27 @@
    ========================================================================== */
 
 :root {
-  /* Fargepalett (Revisjon 1) — Nordisk fjord-marine, lys arkitekt-hvit, teglrød og varm messing */
-  --bg-paper: #F8FAFC;
-  --bg-paper-alt: #EEF2F6;
-  --bg-surface: #FFFFFF;
-  --bg-forest: #0F1E33;
-  --bg-forest-elevated: #182C47;
+  /* Fargepalett (Revisjon 2) — Nordisk Furu, Varm Eik & Sandstein */
+  --bg-paper: #F5EFE6;
+  --bg-paper-alt: #EAE0D0;
+  --bg-surface: #FFFDF9;
+  --bg-forest: #123229;
+  --bg-forest-elevated: #1B463A;
 
-  --ink: #0F172A;
-  --ink-muted: #475569;
-  --ink-on-dark: #F8FAFC;
-  --ink-on-dark-muted: #CBD5E1;
+  --ink: #16241E;
+  --ink-muted: #43544C;
+  --ink-on-dark: #FAF6EE;
+  --ink-on-dark-muted: #D2DFD8;
 
-  --accent: #B8292F;
-  --accent-hover: #961F24;
-  --accent-dark: #E3B363;
-  --accent-dark-hover: #EBC480;
+  --accent: #14533C;
+  --accent-hover: #0E3D2C;
+  --accent-warm: #B8621B;
+  --accent-dark: #E8A849;
+  --accent-dark-hover: #F2BA63;
 
-  --border-subtle: rgba(15, 30, 51, 0.12);
-  --border-strong: rgba(15, 30, 51, 0.24);
-  --border-dark: rgba(248, 250, 252, 0.16);
+  --border-subtle: rgba(18, 50, 41, 0.14);
+  --border-strong: rgba(18, 50, 41, 0.28);
+  --border-dark: rgba(250, 246, 238, 0.18);
 
   --status-success-bg: #ECFDF5;
   --status-success-border: #15803D;
@@ -39,8 +40,8 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-soft: 0 12px 32px rgba(15, 30, 51, 0.08);
-  --shadow-card: 0 4px 20px rgba(15, 30, 51, 0.06);
+  --shadow-soft: 0 12px 32px rgba(18, 50, 41, 0.1);
+  --shadow-card: 0 4px 20px rgba(18, 50, 41, 0.07);
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -130,7 +131,10 @@ ul, ol {
 
 .section-dark :focus-visible,
 .site-footer :focus-visible,
-.demo-strip :focus-visible {
+.demo-strip :focus-visible,
+.hero :focus-visible,
+.page-hero :focus-visible,
+.contact-info-box :focus-visible {
   outline-color: var(--accent-dark);
 }
 
@@ -159,9 +163,9 @@ ul, ol {
    Toppstripe for forhåndsvisning (.demo-strip)
    ========================================================================== */
 .demo-strip {
-  background-color: var(--bg-forest);
+  background-color: #0D241E;
   color: var(--ink-on-dark);
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 2px solid #C9822B;
   font-size: 0.84rem;
   line-height: 1.4;
 }
@@ -210,9 +214,9 @@ ul, ol {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(248, 250, 252, 0.95);
+  background-color: rgba(245, 239, 230, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 2px solid rgba(201, 130, 43, 0.35);
 }
 
 .site-header__inner {
@@ -395,11 +399,11 @@ ul, ol {
 .btn--dark-outline {
   background-color: transparent;
   color: var(--ink-on-dark);
-  border-color: rgba(248, 250, 252, 0.36);
+  border-color: rgba(250, 246, 238, 0.42);
 }
 
 .btn--dark-outline:hover {
-  background-color: rgba(248, 250, 252, 0.08);
+  background-color: rgba(250, 246, 238, 0.12);
   border-color: var(--ink-on-dark);
 }
 
@@ -441,13 +445,23 @@ ul, ol {
 .eyebrow::before {
   content: "";
   width: 24px;
-  height: 1.5px;
-  background-color: currentColor;
+  height: 2px;
+  background-color: var(--accent-warm);
   flex-shrink: 0;
 }
 
-.section-dark .eyebrow {
+.section-dark .eyebrow,
+.hero .eyebrow,
+.page-hero .eyebrow,
+.contact-info-box .eyebrow {
   color: var(--accent-dark);
+}
+
+.section-dark .eyebrow::before,
+.hero .eyebrow::before,
+.page-hero .eyebrow::before,
+.contact-info-box .eyebrow::before {
+  background-color: var(--accent-dark);
 }
 
 .section {
@@ -496,7 +510,10 @@ ul, ol {
    Hero — Editorial split
    ========================================================================== */
 .hero {
-  padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5rem) clamp(3.25rem, 6vw, 5.25rem);
+  background: linear-gradient(135deg, #123229 0%, #1B463A 58%, #0E2720 100%);
+  color: var(--ink-on-dark);
+  border-bottom: 4px solid #C9822B;
 }
 
 .hero__grid {
@@ -510,11 +527,12 @@ ul, ol {
   font-size: clamp(2.2rem, 1.55rem + 2.6vw, 3.65rem);
   line-height: 1.08;
   margin-bottom: 1.25rem;
+  color: #FFFFFF;
 }
 
 .hero__lead {
   font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
-  color: var(--ink-muted);
+  color: #DCE7E1;
   max-width: 54ch;
   margin-bottom: 1.75rem;
 }
@@ -526,14 +544,35 @@ ul, ol {
   margin-bottom: 2rem;
 }
 
+.hero .btn--primary {
+  background-color: var(--accent-dark);
+  color: #123229;
+  font-weight: 700;
+}
+
+.hero .btn--primary:hover {
+  background-color: var(--accent-dark-hover);
+}
+
+.hero .btn--secondary {
+  background-color: rgba(250, 246, 238, 0.08);
+  color: #FAF6EE;
+  border-color: rgba(250, 246, 238, 0.45);
+}
+
+.hero .btn--secondary:hover {
+  background-color: rgba(250, 246, 238, 0.16);
+  border-color: #FAF6EE;
+}
+
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(250, 246, 238, 0.22);
   font-size: 0.9rem;
-  color: var(--ink-muted);
+  color: #D2DFD8;
 }
 
 .hero__meta span {
@@ -543,7 +582,7 @@ ul, ol {
 }
 
 .hero__meta strong {
-  color: var(--ink);
+  color: #E8A849;
   font-weight: 600;
 }
 
@@ -556,8 +595,8 @@ ul, ol {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-forest);
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32);
+  border: 2px solid rgba(232, 168, 73, 0.45);
 }
 
 .hero__frame img {
@@ -573,7 +612,7 @@ ul, ol {
   gap: 0.5rem 1rem;
   margin-top: 0.85rem;
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  color: #D2DFD8;
 }
 
 /* ==========================================================================
@@ -581,8 +620,9 @@ ul, ol {
    ========================================================================== */
 .page-hero {
   padding-block: clamp(2.5rem, 4.5vw, 4rem);
-  border-bottom: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background: linear-gradient(135deg, #123229 0%, #1B463A 100%);
+  color: #FAF6EE;
+  border-bottom: 4px solid #C9822B;
 }
 
 .page-hero--split {
@@ -595,11 +635,12 @@ ul, ol {
 .page-hero__title {
   font-size: clamp(2rem, 1.45rem + 2.2vw, 3.15rem);
   margin-bottom: 1rem;
+  color: #FFFFFF;
 }
 
 .page-hero__lead {
   font-size: clamp(1.03rem, 0.97rem + 0.3vw, 1.18rem);
-  color: var(--ink-muted);
+  color: #DCE7E1;
   max-width: 58ch;
   margin-bottom: 0;
 }
@@ -608,8 +649,9 @@ ul, ol {
   margin: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  background-color: var(--bg-forest);
+  border: 2px solid rgba(232, 168, 73, 0.45);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
 }
 
 .page-hero__media img {
@@ -622,9 +664,9 @@ ul, ol {
    Tillitsbånd / Verifiserte nøkkelfakta
    ========================================================================== */
 .trust-strip {
-  background-color: var(--bg-forest);
+  background-color: #0D241E;
   color: var(--ink-on-dark);
-  border-block: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .trust-strip__grid {
@@ -669,6 +711,7 @@ ul, ol {
   flex-direction: column;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid #C9822B;
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -733,6 +776,7 @@ ul, ol {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid #C9822B;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
@@ -783,7 +827,7 @@ ul, ol {
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background-color: var(--accent);
+  background-color: var(--accent-warm);
 }
 
 /* ==========================================================================
@@ -843,6 +887,7 @@ ul, ol {
 .section:not(.section-dark) .pill-card {
   background-color: var(--bg-surface);
   border-color: var(--border-subtle);
+  border-top: 3px solid #C9822B;
 }
 
 .section:not(.section-dark) .pill-card h3 {
@@ -866,6 +911,7 @@ ul, ol {
   padding: 1.5rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid #C9822B;
   border-radius: var(--radius-md);
 }
 
@@ -874,7 +920,7 @@ ul, ol {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-warm);
   margin-bottom: 0.65rem;
 }
 
@@ -902,6 +948,7 @@ ul, ol {
   padding: 1.75rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid #C9822B;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
@@ -954,6 +1001,7 @@ ul, ol {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background-color: var(--bg-forest);
   color: var(--ink-on-dark);
+  border-top: 4px solid #C9822B;
   border-radius: var(--radius-lg);
 }
 
@@ -1012,6 +1060,7 @@ ul, ol {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid #C9822B;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
 }
@@ -1161,6 +1210,7 @@ textarea.form-control {
 .site-footer {
   background-color: var(--bg-forest);
   color: var(--ink-on-dark);
+  border-top: 4px solid #C9822B;
   padding-top: clamp(3rem, 5vw, 4.5rem);
   padding-bottom: 2rem;
 }
